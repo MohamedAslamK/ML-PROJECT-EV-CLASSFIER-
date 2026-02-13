@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Vehicle Classifier</title>
+
+<style>
+
+/* Animated colorful background */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(-45deg, #ff6a00, #ee0979, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+/* Background animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Glass effect card */
+.container {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Title */
+h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* File input */
+input[type="file"] {
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+/* Gradient button */
+input[type="submit"] {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+/* Button hover effect */
+input[type="submit"]:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Result text */
+.result {
+    color: white;
+    margin-top: 20px;
+}
+
+/* Image styling */
+img {
+    margin-top: 20px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Floating background circles */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.15);
+    top: 10%;
+    left: 10%;
+}
+
+body::after {
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.15);
+    bottom: 10%;
+    right: 10%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚡ EV Vehicle Classifier</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image"><br>
+        <input type="submit" value="Upload & Predict">
+    </form>
+
+    <h1 class="result">{{result}}</h1>
+
+    <img src="/static/test.jpg">
+</div>
+
+</body>
+</html>
